@@ -6,7 +6,7 @@
   <link href="https://hanshuang-ai.github.io/atom.xml" rel="self"/>
   
   <link href="https://hanshuang-ai.github.io/"/>
-  <updated>2026-12-01T04:48:13.554Z</updated>
+  <updated>2026-12-01T06:20:56.480Z</updated>
   <id>https://hanshuang-ai.github.io/</id>
   
   <author>
@@ -15,6 +15,38 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>CSS 说明文档</title>
+    <link href="https://hanshuang-ai.github.io/2026/12/01/css-shuo-ming-wen-dang/"/>
+    <id>https://hanshuang-ai.github.io/2026/12/01/css-shuo-ming-wen-dang/</id>
+    <published>2026-12-01T06:20:00.000Z</published>
+    <updated>2026-12-01T06:20:56.480Z</updated>
+    
+    <content type="html"><![CDATA[<h1 id="CSS-说明文档"><a href="#CSS-说明文档" class="headerlink" title="CSS 说明文档"></a>CSS 说明文档</h1><p>本文是一份 <strong>CSS（层叠样式表）说明/技术笔记</strong>，面向刚开始接触 CSS 或需要快速回顾的读者，梳理语法、选择器、层叠与优先级、盒模型、布局、响应式与常见工程实践。</p><blockquote><p>说明：本文是通用 CSS 说明，不是某个具体项目的样式模块文档。</p></blockquote><h2 id="1-CSS-是什么"><a href="#1-CSS-是什么" class="headerlink" title="1. CSS 是什么"></a>1. CSS 是什么</h2><p>CSS（Cascading Style Sheets，层叠样式表）用来<strong>描述文档的呈现方式</strong>：颜色、字体、间距、尺寸、布局与动画。它与 HTML（结构）、JavaScript（行为）一并构成网页的三层。</p><p>一句话心智模型：<strong>HTML 是”内容是什么”，CSS 是”长什么样”，JS 是”怎么动”。</strong></p><h2 id="2-语法与引入方式"><a href="#2-语法与引入方式" class="headerlink" title="2. 语法与引入方式"></a>2. 语法与引入方式</h2><p>一条规则 = <strong>选择器 + 声明块</strong>：</p><pre class="line-numbers language-css" data-language="css"><code class="language-css"><span class="token comment">/* 选择器 &#123; 属性: 值; 属性: 值; &#125; */</span><span class="token selector">.card</span> <span class="token punctuation">&#123;</span>  <span class="token property">color</span><span class="token punctuation">:</span> #333<span class="token punctuation">;</span>  <span class="token property">padding</span><span class="token punctuation">:</span> 16px<span class="token punctuation">;</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre><p>引入方式从优到劣：</p><ul><li><strong>外链</strong>（推荐）：<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code>，可缓存、可复用。</li><li><strong>内嵌</strong>：<code>&lt;style&gt;</code> 标签。</li><li><strong>行内</strong>：<code>style=&quot;...&quot;</code>，优先级高、难维护，尽量不用。</li></ul><h2 id="3-选择器"><a href="#3-选择器" class="headerlink" title="3. 选择器"></a>3. 选择器</h2><table><thead><tr><th>选择器</th><th>写法</th><th>含义</th></tr></thead><tbody><tr><td>类型</td><td><code>p</code></td><td>所有 <code>&lt;p&gt;</code></td></tr><tr><td>类</td><td><code>.card</code></td><td><code>class=&quot;card&quot;</code> 的元素</td></tr><tr><td>ID</td><td><code>#main</code></td><td><code>id=&quot;main&quot;</code> 的元素（唯一）</td></tr><tr><td>属性</td><td><code>[type=&quot;text&quot;]</code></td><td>带该属性的元素</td></tr><tr><td>后代</td><td><code>.card p</code></td><td><code>.card</code> 内的所有 <code>p</code></td></tr><tr><td>子代</td><td><code>.card &gt; p</code></td><td><code>.card</code> 的直接子 <code>p</code></td></tr><tr><td>伪类</td><td><code>:hover</code>、<code>:nth-child(2)</code></td><td>特定状态/位置</td></tr><tr><td>伪元素</td><td><code>::before</code>、<code>::after</code></td><td>生成的子元素</td></tr></tbody></table><p>实践：<strong>优先用类选择器</strong>，保持扁平、可复用；少用 ID 选择器（优先级过高）。</p><h2 id="4-层叠与优先级"><a href="#4-层叠与优先级" class="headerlink" title="4. 层叠与优先级"></a>4. 层叠与优先级</h2><p>同一个元素被多条规则命中时，按以下顺序决定胜负：</p><ol><li><strong>重要性</strong>：<code>!important</code> &gt; 普通声明（<code>!important</code> 应尽量避免）。</li><li><strong>来源/层</strong>：作者样式 &gt; 浏览器默认；<code>@layer</code> 可显式分层。</li><li><strong>优先级（specificity）</strong>：<code>(行内, ID, 类/属性/伪类, 元素/伪元素)</code> 逐位比较，例如<ul><li><code>#id</code> = (0,1,0,0)</li><li><code>.class</code> = (0,0,1,0)</li><li><code>p</code> = (0,0,0,1)</li><li><code>.card p</code> = (0,0,1,1)</li></ul></li><li><strong>书写顺序</strong>：优先级相同时，<strong>后写的胜出</strong>（同源同重要性）。</li></ol><blockquote><p>继承：可继承属性（<code>color</code>、<code>font-*</code>、<code>line-height</code>…）会从父级传给子级；不可继承的（<code>margin</code>、<code>padding</code>、<code>border</code>…）不会。</p></blockquote><h2 id="5-盒模型"><a href="#5-盒模型" class="headerlink" title="5. 盒模型"></a>5. 盒模型</h2><p>每个元素都是一个<strong>盒子</strong>：<code>content → padding → border → margin</code>。</p><ul><li><strong>标准盒模型</strong>（默认）：<code>width</code>/<code>height</code> 只指 <strong>content</strong>。</li><li><strong>边框盒模型</strong>：<code>box-sizing: border-box</code> 下，<code>width</code>/<code>height</code> 含 <strong>content + padding + border</strong>，更符合直觉。</li></ul><pre class="line-numbers language-css" data-language="css"><code class="language-css"><span class="token selector">*, *::before, *::after</span> <span class="token punctuation">&#123;</span> <span class="token property">box-sizing</span><span class="token punctuation">:</span> border-box<span class="token punctuation">;</span> <span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre><p>常见实践：**全局 <code>border-box</code>**，避免”加了 padding 就撑破宽度”的问题。</p><h2 id="6-布局"><a href="#6-布局" class="headerlink" title="6. 布局"></a>6. 布局</h2><h3 id="6-1-常规流"><a href="#6-1-常规流" class="headerlink" title="6.1 常规流"></a>6.1 常规流</h3><p>块级元素自上而下、占满一行；行内元素从左到右、随文字换行。<code>display</code> 决定参与哪种格式化上下文（<code>block</code> / <code>inline</code> / <code>inline-block</code> / <code>flex</code> / <code>grid</code> / <code>none</code>）。</p><h3 id="6-2-Flex（一维）"><a href="#6-2-Flex（一维）" class="headerlink" title="6.2 Flex（一维）"></a>6.2 Flex（一维）</h3><p>适合”一行或一列的排列与对齐”：</p><pre class="line-numbers language-css" data-language="css"><code class="language-css"><span class="token selector">.row</span> <span class="token punctuation">&#123;</span>  <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>  <span class="token property">justify-content</span><span class="token punctuation">:</span> space-between<span class="token punctuation">;</span> <span class="token comment">/* 主轴对齐 */</span>  <span class="token property">align-items</span><span class="token punctuation">:</span> center<span class="token punctuation">;</span>            <span class="token comment">/* 交叉轴对齐 */</span>  <span class="token property">gap</span><span class="token punctuation">:</span> 12px<span class="token punctuation">;</span>                      <span class="token comment">/* 间距，优于手动 margin */</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre><h3 id="6-3-Grid（二维）"><a href="#6-3-Grid（二维）" class="headerlink" title="6.3 Grid（二维）"></a>6.3 Grid（二维）</h3><p>适合”行列同时控制”的版式：</p><pre class="line-numbers language-css" data-language="css"><code class="language-css"><span class="token selector">.grid</span> <span class="token punctuation">&#123;</span>  <span class="token property">display</span><span class="token punctuation">:</span> grid<span class="token punctuation">;</span>  <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token function">repeat</span><span class="token punctuation">(</span>3<span class="token punctuation">,</span> 1fr<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token property">gap</span><span class="token punctuation">:</span> 16px<span class="token punctuation">;</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre><p>经验：<strong>一维用 Flex，二维用 Grid</strong>；<code>gap</code> 优先于 <code>margin</code> 做间距。</p><h2 id="7-定位"><a href="#7-定位" class="headerlink" title="7. 定位"></a>7. 定位</h2><p><code>position</code> 取值：</p><ul><li><code>static</code>：默认，参与常规流。</li><li><code>relative</code>：相对自身原位置偏移，仍占位。</li><li><code>absolute</code>：相对<strong>最近的已定位祖先</strong>偏移，脱离常规流。</li><li><code>fixed</code>：相对视口固定。</li><li><code>sticky</code>：滚动到阈值前正常、之后”粘住”。</li></ul><p>注意：<code>absolute</code>/<code>fixed</code> 会脱离文档流，可能造成高度塌陷，通常配合 <code>relative</code> 的父容器使用。</p><h2 id="8-单位与颜色"><a href="#8-单位与颜色" class="headerlink" title="8. 单位与颜色"></a>8. 单位与颜色</h2><ul><li><strong>绝对单位</strong>：<code>px</code>（最常用）。</li><li><strong>相对单位</strong>：<code>em</code>（相对父级字号）、<code>rem</code>（相对根字号，推荐）、<code>%</code>、<code>vw/vh</code>（视口比例）、<code>ch</code>。</li><li><strong>现代颜色</strong>：<code>#rrggbb</code>、<code>rgb()/rgba()</code>、<code>hsl()/hsla()</code>、<code>oklch()</code>；<code>currentColor</code> 取当前文字色。</li><li>建议：**间距/字号用 <code>rem</code>**，布局尺寸用 <code>%</code>/<code>fr</code>，边框等细微处用 <code>px</code>。</li></ul><h2 id="9-响应式"><a href="#9-响应式" class="headerlink" title="9. 响应式"></a>9. 响应式</h2><ul><li><strong>视口声明</strong>（移动端必需）：<code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>。</li><li><strong>媒体查询</strong>：</li></ul><pre class="line-numbers language-css" data-language="css"><code class="language-css"><span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 768px<span class="token punctuation">)</span></span> <span class="token punctuation">&#123;</span>  <span class="token selector">.grid</span> <span class="token punctuation">&#123;</span> <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> <span class="token function">repeat</span><span class="token punctuation">(</span>2<span class="token punctuation">,</span> 1fr<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre><ul><li><strong>移动优先</strong>：先写小屏样式，再用 <code>min-width</code> 逐级增强。</li><li>容器查询（<code>@container</code>）可按<strong>父容器</strong>尺寸响应，适合组件级自适应。</li></ul><h2 id="10-常见坑与最佳实践"><a href="#10-常见坑与最佳实践" class="headerlink" title="10. 常见坑与最佳实践"></a>10. 常见坑与最佳实践</h2><ol><li><strong>优先级战争</strong>：到处 <code>!important</code> 或超长选择器 ⇒ 改用<strong>类 + 层（<code>@layer</code>）</strong>管理。</li><li>**忘记 <code>border-box</code>**：<code>padding</code> 撑破宽度。</li><li><strong>用 <code>float</code> 做整体布局</strong> ⇒ 用 <strong>Flex/Grid</strong>。</li><li><strong>用 <code>margin</code> 堆间距</strong> ⇒ 用 <strong><code>gap</code><strong>，并注意</strong>外边距合并</strong>（相邻块级 margin 会折叠取较大者）。</li><li><strong>直接改全局样式</strong>：容易波及其它页面；**新需求优先加”专属类名/变量”**，不要动通用选择器。</li><li><strong>颜色/尺寸硬编码</strong>：改用 <strong>CSS 变量</strong>（<code>--color-primary: #3b82f6;</code>）集中管理。</li><li><strong>忽略无障碍</strong>：保证对比度、<code>:focus-visible</code> 可见，别用 <code>outline: none</code> 一刀切。</li></ol><h2 id="11-小结"><a href="#11-小结" class="headerlink" title="11. 小结"></a>11. 小结</h2><p>CSS 的核心心智模型可以概括为三句话：</p><ul><li><strong>盒子与流</strong>：一切皆盒子，先按常规流排，再按需 Flex/Grid/定位；</li><li><strong>层叠与优先级</strong>：谁生效由”重要性 → 来源 → 优先级 → 顺序”逐级决定，<strong>保持选择器扁平</strong>最省事；</li><li><strong>相对与响应</strong>：用相对单位和媒体查询让布局自适应，而非为每种屏幕写死像素。</li></ul><p>把这三句话记住，再按上面的章节逐块深入，基本就覆盖了 CSS 的入门到进阶主线。</p>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h1 id=&quot;CSS-说明文档&quot;&gt;&lt;a href=&quot;#CSS-说明文档&quot; class=&quot;headerlink&quot; title=&quot;CSS 说明文档&quot;&gt;&lt;/a&gt;CSS 说明文档&lt;/h1&gt;&lt;p&gt;本文是一份 &lt;strong&gt;CSS（层叠样式表）说明/技术笔记&lt;/strong&gt;，面向刚开始</summary>
+      
+    
+    
+    
+    <category term="前端开发" scheme="https://hanshuang-ai.github.io/categories/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+    
+    <category term="css" scheme="https://hanshuang-ai.github.io/tags/css/"/>
+    
+    <category term="布局" scheme="https://hanshuang-ai.github.io/tags/%E5%B8%83%E5%B1%80/"/>
+    
+    <category term="样式" scheme="https://hanshuang-ai.github.io/tags/%E6%A0%B7%E5%BC%8F/"/>
+    
+    <category term="前端" scheme="https://hanshuang-ai.github.io/tags/%E5%89%8D%E7%AB%AF/"/>
+    
+    <category term="笔记" scheme="https://hanshuang-ai.github.io/tags/%E7%AC%94%E8%AE%B0/"/>
+    
+  </entry>
   
   <entry>
     <title>Java 说明文档</title>
@@ -36,6 +68,8 @@
     <category term="后端开发" scheme="https://hanshuang-ai.github.io/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
     
     
+    <category term="笔记" scheme="https://hanshuang-ai.github.io/tags/%E7%AC%94%E8%AE%B0/"/>
+    
     <category term="后端" scheme="https://hanshuang-ai.github.io/tags/%E5%90%8E%E7%AB%AF/"/>
     
     <category term="基础" scheme="https://hanshuang-ai.github.io/tags/%E5%9F%BA%E7%A1%80/"/>
@@ -43,8 +77,6 @@
     <category term="java" scheme="https://hanshuang-ai.github.io/tags/java/"/>
     
     <category term="jvm" scheme="https://hanshuang-ai.github.io/tags/jvm/"/>
-    
-    <category term="笔记" scheme="https://hanshuang-ai.github.io/tags/%E7%AC%94%E8%AE%B0/"/>
     
   </entry>
   
@@ -440,9 +472,9 @@
     
     <category term="claude-code" scheme="https://hanshuang-ai.github.io/tags/claude-code/"/>
     
-    <category term="ai工具" scheme="https://hanshuang-ai.github.io/tags/ai%E5%B7%A5%E5%85%B7/"/>
-    
     <category term="架构" scheme="https://hanshuang-ai.github.io/tags/%E6%9E%B6%E6%9E%84/"/>
+    
+    <category term="ai工具" scheme="https://hanshuang-ai.github.io/tags/ai%E5%B7%A5%E5%85%B7/"/>
     
     <category term="组件" scheme="https://hanshuang-ai.github.io/tags/%E7%BB%84%E4%BB%B6/"/>
     
@@ -597,40 +629,6 @@
     <category term="基础" scheme="https://hanshuang-ai.github.io/tags/%E5%9F%BA%E7%A1%80/"/>
     
     <category term="组件" scheme="https://hanshuang-ai.github.io/tags/%E7%BB%84%E4%BB%B6/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>大模型是如何分析数据的</title>
-    <link href="https://hanshuang-ai.github.io/2024/10/06/da-mo-xing-shi-ru-he-fen-xi-shu-ju-de/"/>
-    <id>https://hanshuang-ai.github.io/2024/10/06/da-mo-xing-shi-ru-he-fen-xi-shu-ju-de/</id>
-    <published>2024-10-05T16:00:00.000Z</published>
-    <updated>2026-12-01T04:04:02.980Z</updated>
-    
-    <content type="html"><![CDATA[<p>大模型通过一系列复杂的算法和神经网络来分析数据。以下是分析数据的一般过程：</p><blockquote><ol><li>数据预处理：大模型首先需要对原始数据进行预处理，包括清洗、转换和标准化等操作，以便于后续的分析和建模。</li><li>特征提取：大模型会从预处理后的数据中提取出有用的特征，这些特征可以帮助模型更好地理解数据的内容和结构。特征提取可以通过各种技术实现，如主成分分析（PCA）、自动编码器等。</li><li>模型训练：大模型会使用提取出的特征和相应的标签（如果可用）来训练神经网络或其他机器学习模型。训练过程中，模型会调整其参数以最小化预测误差。训练过程可能需要大量的计算资源和时间。</li><li>模型评估：训练完成后，大模型需要评估模型的性能。这通常通过将模型应用于一组独立的测试数据并计算预测误差来实现。评估结果可以帮助我们了解模型在实际应用中的表现。</li><li>模型优化：如果模型的性能不佳，大模型可能需要对模型进行调整，如更改神经网络的结构、调整学习率等。优化过程可能需要多次迭代。</li><li>预测与解释：一旦模型训练完成并符合预期的性能，大模型可以将其应用于新的数据并进行预测。此外，大模型还可以解释模型的预测结果，帮助我们理解模型是如何做出决策的。</li><li>部署与应用：最后，大模型将分析结果应用于实际问题，如推荐系统、自动驾驶汽车等。在整个过程中，大模型会不断收集反馈并更新模型，以提高其性能和适应性。</li></ol></blockquote>]]></content>
-    
-    
-      
-      
-    <summary type="html">&lt;p&gt;大模型通过一系列复杂的算法和神经网络来分析数据。以下是分析数据的一般过程：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;ol&gt;
-&lt;li&gt;数据预处理：大模型首先需要对原始数据进行预处理，包括清洗、转换和标准化等操作，以便于后续的分析和建模。&lt;/li&gt;
-&lt;li&gt;特征提取：大模型会从预处</summary>
-      
-    
-    
-    
-    <category term="大模型与AI" scheme="https://hanshuang-ai.github.io/categories/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%8EAI/"/>
-    
-    
-    <category term="大模型" scheme="https://hanshuang-ai.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
-    
-    <category term="机器学习" scheme="https://hanshuang-ai.github.io/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"/>
-    
-    <category term="数据分析" scheme="https://hanshuang-ai.github.io/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"/>
-    
-    <category term="nlp" scheme="https://hanshuang-ai.github.io/tags/nlp/"/>
     
   </entry>
   
