@@ -4,39 +4,6 @@
   
     
     <entry>
-      <title>CSS 是什么：一分钟入门</title>
-      <link href="/2026/12/01/css-shi-shi-me-yi-fen-zhong-ru-men/"/>
-      <url>/2026/12/01/css-shi-shi-me-yi-fen-zhong-ru-men/</url>
-      
-        <content type="html"><![CDATA[<p>CSS（层叠样式表）用来控制网页的外观：颜色、字体、间距、尺寸和布局。</p><p>HTML 负责内容，CSS 负责样式，JavaScript 负责交互。</p><p>用 CSS 只需两步：先用选择器选中元素，再写声明设置属性值。</p><p>它一般写在 <code>.css</code> 文件里用 <code>&lt;link&gt;</code> 引入，也可直接写在 <code>&lt;style&gt;</code> 标签内，例如 <code>.card &#123; color: red; &#125;</code>。</p><p>CSS 让页面更美观、更易读，是前端开发的必备基础。</p>]]></content>
-      
-      
-      <categories>
-          
-          <category> 前端开发 </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> css </tag>
-            
-            <tag> 样式 </tag>
-            
-            <tag> 前端 </tag>
-            
-            <tag> 入门 </tag>
-            
-            <tag> 基础 </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>CSS 说明文档</title>
       <link href="/2026/12/01/css-shuo-ming-wen-dang/"/>
       <url>/2026/12/01/css-shuo-ming-wen-dang/</url>
